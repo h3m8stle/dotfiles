@@ -24,5 +24,7 @@ zinit light Aloxaf/fzf-tab
 zinit ice wait lucid
 zinit light zsh-users/zsh-syntax-highlighting
 
-zinit ice wait lucid
+# Turbo loads this after the first precmd, so start it explicitly; otherwise the
+# first prompt of every new shell has no suggestions.
+zinit ice wait lucid atload'_zsh_autosuggest_start'
 zinit light zsh-users/zsh-autosuggestions

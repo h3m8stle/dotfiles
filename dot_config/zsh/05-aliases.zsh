@@ -26,7 +26,7 @@ if command -v trash-put >/dev/null 2>&1; then
   alias rm='trash-put'
   alias tp='trash-put'
   alias tl='trash-list'
-  alias tr='trash-restore'
+  alias trs='trash-restore'
 fi
 
 lg()
