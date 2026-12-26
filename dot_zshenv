@@ -10,9 +10,22 @@ export VISUAL="${VISUAL:-$EDITOR}"
 typeset -U path PATH
 typeset -a extra_path
 
-# Homebrew shellenv (sets HOMEBREW_PREFIX, PATH, etc.)
-if [[ "$(uname -s)" == "Darwin" ]]; then
-  [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+# Same result as `brew shellenv`, without spawning it (and uname) for every zsh,
+# scripts included.
+if [[ "$OSTYPE" == darwin* ]]; then
+  if [[ -x /opt/homebrew/bin/brew ]]; then
+    export HOMEBREW_PREFIX="/opt/homebrew"
+    export HOMEBREW_CELLAR="$HOMEBREW_PREFIX/Cellar"
+    export HOMEBREW_REPOSITORY="$HOMEBREW_PREFIX"
+    path=("$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin" $path)
+    typeset -U fpath
+    fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
+    export FPATH
+    # A leading colon keeps the system man pages; leave MANPATH alone if unset.
+    [[ -z "$MANPATH" ]] || export MANPATH=":${MANPATH#:}"
+    [[ ":$INFOPATH:" == *":$HOMEBREW_PREFIX/share/info:"* ]] ||
+      export INFOPATH="$HOMEBREW_PREFIX/share/info:$INFOPATH"
+  fi
 
   [[ -r "$XDG_CONFIG_HOME/zsh/macos.zsh" ]] && source "$XDG_CONFIG_HOME/zsh/macos.zsh"
 fi
