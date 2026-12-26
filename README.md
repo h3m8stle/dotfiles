@@ -73,6 +73,8 @@ Context: ▰▰▰▱▱▱▱▱▱▱▱▱ 220K/1M (22%) | 5h: 72% (1h30m) | 
 - **Row 2:** 12-cell geometric `Context` bar (`▰`/`▱`), used `5h` and `7d` (weekly) (plus `argon` when active in `agy`) quota % (same direction as context: higher = worse) with inline reset timers shown when `>= 60%` used.
 - **Defaults:** OS terminal sandbox enabled across all three CLIs (`enableTerminalSandbox: true` in `agy`, `workspace-write` + `Approve for me` in `codex`, `sandbox.enabled: true` + `permissions.deny` + `.env` hooks in `claude`). Chezmoi `run_onchange_after_*` scripts upsert shared defaults without overwriting machine-local state (`trustedWorkspaces`, `projects`, active model).
 
+**Pi (`pi`)** uses a matching Tokyo Night footer: model/effort, shortened path and Git branch on the first row; context bar and extension statuses on the second. **Oh My Pi (`omp`)** uses its Pi-shaped composer with a compact native summary below the input (model/effort, workspace/Git, quota when available), followed by the same Tokyo Night context bar. OMP uses fullscreen mode so the composer and status rows stay pinned while the transcript scrolls. Chezmoi installs the extensions and updates OMP's `tui.screen`, `composer.shape`, and `statusLine.*` settings without replacing its config. Restart the CLIs to see the changes.
+
 ## Layout
 
 ```txt
@@ -84,6 +86,8 @@ dotfiles/
 │   └── hooks/                      # PreToolUse hooks (deny rules alone don't reliably block .env access)
 │       ├── executable_protect-env-files.sh  # blocks Read/Edit/Write on real .env files
 │       └── executable_protect-env-bash.sh   # blocks Bash commands touching a .env file
+├── dot_pi/agent/extensions/tokyo-night-footer.ts     # Pi 2-row status line
+├── dot_omp/agent/extensions/tokyo-night-context.ts   # OMP context row
 ├── dot_config/
 │   ├── antigravity/executable_statusline.sh  # Antigravity CLI 2-row status line
 │   ├── claude/executable_statusline.sh       # Claude Code 2-row status line
@@ -114,7 +118,8 @@ dotfiles/
 │   └── casks.txt                   # Optional casks
 ├── run_once_before_00-install-homebrew.sh              # One-time: Homebrew + Rosetta 2
 ├── run_onchange_before_{01,02,03}-*.sh.tmpl            # Re-run when their source file's content changes
-└── run_onchange_after_{04,05}-*.sh.tmpl                # Upsert Codex & Antigravity CLI defaults
+├── run_onchange_after_{04,05}-*.sh.tmpl                # Upsert Codex & Antigravity CLI defaults
+└── run_onchange_after_06-configure-omp-statusline.sh   # Set OMP composer and native summary
 ```
 
 ## Notes
