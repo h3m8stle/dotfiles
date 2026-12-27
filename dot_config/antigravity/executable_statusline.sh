@@ -511,11 +511,14 @@ if [[ "$GIT_HAS_REMOTE" == "true" && -n "$RAW_BRANCH" && -n "$RAW_CWD" && -d "$R
     touch "$CACHE_FILE"
     (
       TMP_FILE="${CACHE_FILE}.$$.tmp"
-      if NEW_PR="$(cd "$RAW_CWD" && run_with_timeout 3 gh pr view --json number,state,url --jq '"\u001b]8;;\(.url)\u001b\\PR #\(.number)\u001b]8;;\u001b\\ (\(.state | ascii_downcase))"' 2>&1)"; then
+      # Keep stderr apart: gh prints hints there even on success
+      ERR_FILE="${CACHE_FILE}.$$.err"
+      if NEW_PR="$(cd "$RAW_CWD" && run_with_timeout 3 gh pr view --json number,state,url --jq '"\u001b]8;;\(.url)\u001b\\PR #\(.number)\u001b]8;;\u001b\\ (\(.state | ascii_downcase))"' 2>"$ERR_FILE")"; then
         printf '%s' "$NEW_PR" > "$TMP_FILE" && mv -f "$TMP_FILE" "$CACHE_FILE"
-      elif [[ "$NEW_PR" == *"no pull requests found"* ]]; then
+      elif grep -q "no pull requests found" "$ERR_FILE" 2>/dev/null; then
         : > "$TMP_FILE" && mv -f "$TMP_FILE" "$CACHE_FILE"
       fi
+      rm -f "$ERR_FILE"
     ) </dev/null >/dev/null 2>&1 &
     disown 2>/dev/null || true
   fi
