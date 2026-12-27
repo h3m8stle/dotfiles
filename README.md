@@ -15,7 +15,7 @@ sh -c '
     sudo softwareupdate -i "$PROD" --verbose
     rm -f /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
   }
-' && sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --source "$HOME/dotfiles" https://github.com/hungify/dotfiles.git
+' && sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --source "$HOME/dotfiles" https://github.com/h3m8stle/dotfiles.git
 ```
 
 You do not need to clone the repository separately: `chezmoi init --apply`
@@ -23,7 +23,7 @@ downloads it from the HTTPS URL above and applies it in the same run.
 
 `chezmoi init` itself shells out to the system `git` to clone this repo — and on a brand-new Mac, `git` is just an `xcode-select` stub that pops a blocking GUI installer and exits non-zero instead of waiting, so the clone fails before any script in this repo gets a chance to run. The first part of the command above installs Command Line Tools non-interactively via `softwareupdate` (no GUI dialog) so real `git` exists before chezmoi ever calls it — it'll ask for your `sudo` password once, then run unattended.
 
-A brand-new Mac has no SSH key registered with GitHub yet, so the initial clone uses HTTPS. Adding a key later does not change that remote URL. To switch this checkout to SSH after registering the key, run `git -C "$HOME/dotfiles" remote set-url origin git@github.com:hungify/dotfiles.git`; the default profile then supplies its SSH key for Git operations.
+A brand-new Mac has no SSH key registered with GitHub yet, so the initial clone uses HTTPS. Adding a key later does not change that remote URL. To switch this checkout to SSH after registering the key, run `git -C "$HOME/dotfiles" remote set-url origin git@github.com:h3m8stle/dotfiles.git`; the default profile then supplies its SSH key for Git operations.
 
 On first initialization, chezmoi asks for the personal Git name, email, GitHub
 username, and SSH key filename. These required values are saved in the local
