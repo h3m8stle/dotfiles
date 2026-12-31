@@ -1,4 +1,7 @@
 {
+	"env": {
+		"CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG": "1"
+	},
 	"attribution": {
 		"commit": "",
 		"pr": ""
@@ -68,8 +71,15 @@
 		"refreshInterval": 10
 	},
 	"modelSettings": {
+		"claude-sonnet-5-5": {
+			"autoCompactWindow": 500000
+		},
 		"claude-opus-5-5": {
-			"effortLevel": "medium"
+			"effortLevel": "medium",
+			"autoCompactWindow": 500000
+		},
+		"claude-haiku-5-5": {
+			"autoCompactWindow": 500000
 		}
 	},
 	"skipDangerousModePermissionPrompt": true,
