@@ -197,6 +197,30 @@ if [[ -n "$MODEL" ]]; then
   ROW1_PARTS+=("${C_MODEL}${MODEL}${RESET}")
 fi
 
+# CWD right after the model: underlined + OSC 8 file:// hyperlink so terminals
+# show it as clickable and open the full path. Encodes byte by byte (LC_ALL=C)
+# so non-ASCII paths stay valid.
+url_encode_path() {
+  local LC_ALL=C s="$1" out="" c hex i n
+  for (( i = 0; i < ${#s}; i++ )); do
+    c="${s:i:1}"
+    case "$c" in
+      [a-zA-Z0-9/._~-]) out+="$c" ;;
+      *)
+        printf -v n '%d' "'$c"
+        printf -v hex '%%%02X' "$(( n & 255 ))"
+        out+="$hex"
+        ;;
+    esac
+  done
+  printf '%s' "$out"
+}
+
+if [[ -n "$CWD_TEXT" ]]; then
+  CWD_LINK=$'\x1b]8;;file://'"$(url_encode_path "$RAW_CWD")"$'\x1b\\'"${CWD_TEXT}"$'\x1b]8;;\x1b\\'
+  ROW1_PARTS+=("${C_CTX}"$'\x1b[4m'"${CWD_LINK}${RESET}")
+fi
+
 if [[ "$FAST_MODE" == "true" ]]; then
   ROW1_PARTS+=("${C_WARN}fast${RESET}")
 fi
@@ -204,10 +228,6 @@ fi
 PARENT_ARGS="$(ps -o args= -p "$PPID" 2>/dev/null || true)"
 if [[ "$PARENT_ARGS" == *"--dangerously-skip-permissions"* || "$PARENT_ARGS" == *"bypassPermissions"* ]]; then
   ROW1_PARTS+=("${C_CRIT}bypass${RESET}")
-fi
-
-if [[ -n "$CWD_TEXT" ]]; then
-  ROW1_PARTS+=("${C_META}${CWD_TEXT}${RESET}")
 fi
 
 # Bounded command runner + stale-while-revalidate Git cache (3s TTL per CWD)
@@ -404,7 +424,7 @@ if [[ -n "$BRANCH" ]]; then
 fi
 
 if [[ -n "$GIT_WORKTREE" ]]; then
-  ROW1_PARTS+=("${C_META}wt: ${C_GIT}${GIT_WORKTREE}${RESET}")
+  ROW1_PARTS+=("${C_GIT}${GIT_WORKTREE}${RESET}")
 fi
 
 if [[ -n "$GIT_CHANGES" ]]; then

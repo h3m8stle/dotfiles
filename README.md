@@ -70,6 +70,7 @@ Context: ▰▰▰▱▱▱▱▱▱▱▱▱ 220K/1M (22%) | 5h: 72% (1h30m) | 
   - *AI & safety (left):* Model (with reasoning effort), active mode / permission / tier badge (`auto`, `auto-approve`, `fast`, `turbo`, `bypass`).
   - *Workspace & Git (middle):* Shortened CWD (`depth=2`), Git branch (`*`, `REBASE`/`MERGING`, `⇡a ⇣b`), worktree (`wt:`), diff stats (`+a −r`), and clickable PR hyperlink (`PR #<num> (<state>)`, state colored: open/approved green, changes_requested yellow, closed red, merged purple).
   - *Dynamic state (right):* Running subagents/tasks, named agent, and Vim mode (kept at the far right so `CWD` and `branch` never shift horizontally).
+  - *Claude Code differences:* the CWD comes right after the model as an underlined link that opens the full path, and the worktree name has no `wt:` prefix.
 - **Row 2:** 12-cell geometric `Context` bar (`▰`/`▱`), used `5h` and `7d` (weekly) (plus `argon` when active in `agy`) quota % (same direction as context: higher = worse) with inline reset timers shown when `>= 60%` used.
 - **Defaults:** OS terminal sandbox enabled across all three CLIs (`enableTerminalSandbox: true` in `agy`, `workspace-write` + `Approve for me` in `codex`, `sandbox.enabled: true` + `permissions.deny` + `.env` hooks in `claude`). Chezmoi `run_onchange_after_*` scripts upsert shared defaults without overwriting machine-local state (`trustedWorkspaces`, `projects`, active model).
 
