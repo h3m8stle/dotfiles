@@ -26,7 +26,7 @@ BREWFILE="${HOME}/.local/share/chezmoi/packages/macos/Brewfile"
 # Homebrew 6+ requires explicit trust for non-official taps before their
 # formulae can be installed. Trust the third-party taps used in the Brewfile
 # so `brew bundle` doesn't abort on a fresh machine.
-for tap in can1357/tap jesseduffield/lazydocker jesseduffield/lazygit oven-sh/bun stablyai/orca; do
+for tap in can1357/tap jesseduffield/lazydocker jesseduffield/lazygit oven-sh/bun; do
   "$brew" trust --tap "$tap" 2>/dev/null || true
 done
 

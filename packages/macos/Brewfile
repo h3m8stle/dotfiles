@@ -2,7 +2,6 @@ tap "can1357/tap"
 tap "jesseduffield/lazydocker"
 tap "jesseduffield/lazygit"
 tap "oven-sh/bun"
-tap "stablyai/orca"
 
 # Shared user-space CLI tools for macOS.
 brew "atuin"
@@ -30,5 +29,3 @@ brew "starship"
 brew "usage"
 brew "uv"
 brew "zoxide"
-
-cask "stablyai/orca/orca"
