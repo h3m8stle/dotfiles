@@ -12,7 +12,6 @@ alias ag='agy'
 alias ccy='claude --permission-mode bypassPermissions'
 alias cxy='codex --dangerously-bypass-approvals-and-sandbox'
 alias agyy='agy --dangerously-skip-permissions'
-alias hd="herdr"
 
 if command -v bat >/dev/null 2>&1; then
   alias cat='bat --paging=never'
