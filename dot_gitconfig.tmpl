@@ -75,3 +75,15 @@
 	path = ~/.config/git/accounts/{{ $name }}.gitconfig
 {{- end }}
 {{- end }}
+
+# Remote-URL overrides (account `remotes` list) come after every `dir` rule, so a matching
+# remote wins even when the repo lives inside another account's directory.
+{{- range $name, $account := dig "git" "accounts" dict . }}
+{{- if index $account "email" }}
+{{- range (index $account "remotes" | default list) }}
+
+[includeIf "hasconfig:remote.*.url:{{ . }}"]
+	path = ~/.config/git/accounts/{{ $name }}.gitconfig
+{{- end }}
+{{- end }}
+{{- end }}

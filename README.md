@@ -194,3 +194,18 @@ ssh -o IdentitiesOnly=yes -i ~/.ssh/id_ed25519_work -T git@github.com
 For another account, create another key and add another
 `[data.git.accounts.<name>]` section with a distinct `dir`. Run `chezmoi apply`
 after changing account data to regenerate the Git config files.
+
+### Pin a repo to an account by remote URL
+
+To use an account regardless of the directory a repository lives in, add a
+`remotes` list to that account (needs git >= 2.36). These rules come after every
+`dir` rule, so they win:
+
+```toml
+[data.git.accounts.work]
+remotes = ["git@github.com:work-org/**", "ssh://git@gitlab.example.com:7999/**"]
+```
+
+`git clone` runs before the repository exists, so it may still use the default
+account's key. If that key has no access, clone with
+`git -c core.sshCommand='ssh -i ~/.ssh/<key> -o IdentitiesOnly=yes' clone <url>`.
